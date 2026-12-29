@@ -1,0 +1,435 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scope-Creep Firewall — Plumb</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="89c10147ff95da7b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#FAFAF9',
+        'on-background': '#111110',
+        'surface': '#FFFFFF',
+        'on-surface': '#111110',
+        'surface-inset': '#F4F4F1',
+        'on-surface-inset': '#111110',
+        'primary': '#111110',
+        'on-primary': '#FFFFFF',
+        'muted': '#6B6B66',
+        'border': '#E5E5E0',
+        'healthy': '#15803D',
+        'healthy-bg': '#F0FDF4',
+        'healthy-border': '#BBF7D0',
+        'watch': '#B45309',
+        'watch-bg': '#FFFBEB',
+        'watch-border': '#FDE68A',
+        'bleeding': '#B91C1C',
+        'bleeding-bg': '#FEF2F2',
+        'bleeding-border': '#FECACA',
+        'wa-canvas': '#EFEAE2',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'btn': '6px',
+        'DEFAULT': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'sidebar': '240px',
+        'topbar': '56px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+        'mono-xs': ['12px', { lineHeight: '14px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex bg-background">
+    <!-- Left Fixed Sidebar (240px) -->
+    <aside class="w-sidebar shrink-0 bg-surface border-r border-border flex flex-col justify-between min-h-screen">
+      <div class="p-lg flex flex-col gap-xl">
+        <a href="../founder-brief/FounderBrief.html" class="flex items-center gap-sm px-sm py-xs text-on-surface">
+          <svg width="18" height="20" viewBox="0 0 18 20" fill="none" aria-hidden="true">
+            <line x1="9" y1="1" x2="9" y2="12" stroke="#111110" stroke-width="1.75"></line>
+            <polygon points="9,19 5,12 13,12" fill="#111110"></polygon>
+          </svg>
+          <span class="font-headline text-headline-md text-on-surface tracking-tight">Plumb</span>
+        </a>
+
+        <nav aria-label="Main navigation" class="flex flex-col gap-xs">
+          <a href="../founder-brief/FounderBrief.html" class="flex items-center justify-between px-sm py-sm rounded-btn text-muted hover:text-on-surface hover:bg-surface-inset transition-colors duration-state-change font-label text-label-md">
+            <span class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">article</span>
+              <span>Founder Brief</span>
+            </span>
+          </a>
+          <a href="../scope-firewall/ScopeFirewall.html" aria-current="page" class="flex items-center justify-between px-sm py-sm rounded-btn bg-surface-inset text-on-surface font-label text-label-md">
+            <span class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield</span>
+              <span>Scope Firewall</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-[20px] px-xs py-0.5 rounded-full bg-bleeding-bg text-bleeding border border-bleeding-border font-mono text-mono-xs tabular-nums">3</span>
+          </a>
+          <a href="../delivery-audit/DeliveryAudit.html" class="flex items-center justify-between px-sm py-sm rounded-btn text-muted hover:text-on-surface hover:bg-surface-inset transition-colors duration-state-change font-label text-label-md">
+            <span class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+              <span>Delivery Audit</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-[20px] px-xs py-0.5 rounded-full bg-watch-bg text-watch border border-watch-border font-mono text-mono-xs tabular-nums">2</span>
+          </a>
+          <a href="../profit-guru/ProfitGuru.html" class="flex items-center justify-between px-sm py-sm rounded-btn text-muted hover:text-on-surface hover:bg-surface-inset transition-colors duration-state-change font-label text-label-md">
+            <span class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span>
+              <span>Profit Guru</span>
+            </span>
+          </a>
+          <a href="../growth-gate/GrowthGate.html" class="flex items-center justify-between px-sm py-sm rounded-btn text-muted hover:text-on-surface hover:bg-surface-inset transition-colors duration-state-change font-label text-label-md">
+            <span class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">trending_up</span>
+              <span>Growth Gate</span>
+            </span>
+          </a>
+          <a href="../client-dossier/ClientDossier.html" class="flex items-center justify-between px-sm py-sm rounded-btn text-muted hover:text-on-surface hover:bg-surface-inset transition-colors duration-state-change font-label text-label-md">
+            <span class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_shared</span>
+              <span>Clients</span>
+            </span>
+          </a>
+          <a href="../overlay-rules/OverlayRules.html" class="flex items-center justify-between px-sm py-sm rounded-btn text-muted hover:text-on-surface hover:bg-surface-inset transition-colors duration-state-change font-label text-label-md">
+            <span class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+              <span>Overlay &amp; Rules</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-lg border-t border-border flex flex-col gap-md">
+        <div class="bg-background border border-border rounded p-md flex flex-col gap-sm">
+          <div>
+            <p class="font-title text-title-sm text-on-surface">Northstar Creative</p>
+            <p class="font-mono text-mono-xs text-muted tabular-nums mt-0.5">9 people · Flat $299/mo</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-sm text-muted font-mono text-mono-xs">
+            <span class="inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-healthy"></span>WA</span>
+            <span class="inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-healthy"></span>Gmail</span>
+            <span class="inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-healthy"></span>Slack</span>
+            <span class="inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-healthy"></span>Figma</span>
+          </div>
+        </div>
+        <a href="../mobile-wa/MobileWAPreview.html" class="flex items-center justify-between px-sm py-xs text-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+          <span>Mobile WA Preview</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col min-h-screen">
+      <!-- Top Bar (56px) -->
+      <header class="h-topbar bg-surface border-b border-border px-xl flex items-center justify-between shrink-0">
+        <div class="flex items-baseline gap-md">
+          <h1 class="font-headline text-headline-md text-on-surface">Scope-Creep Firewall</h1>
+          <span class="font-body text-body-sm text-muted">Real-time client ask verification against signed SOWs</span>
+        </div>
+        <div class="flex items-center gap-md">
+          <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-healthy-bg text-healthy border border-healthy-border font-label text-label-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-healthy" aria-hidden="true"></span>
+            <span>Draft-Only Guardrail ON</span>
+          </span>
+          <button type="button" onclick="document.getElementById(&#39;simulate-modal&#39;).hidden = false;" class="inline-flex items-center gap-xs px-md py-sm rounded-btn bg-surface text-on-surface border border-border font-label text-label-md hover:bg-surface-inset transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px] text-muted" aria-hidden="true">add</span>
+            <span>Simulate Message</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- 3-Pane Horizontal Split Workspace -->
+      <main class="flex-1 grid grid-cols-1 lg:grid-cols-[300px_minmax(0,1fr)_360px] min-h-0">
+        <!-- Left Pane (300px): Live Incoming Feed -->
+        <section aria-label="Incoming messages" class="bg-surface border-r border-border flex flex-col">
+          <div class="p-md border-b border-border flex flex-wrap gap-xs">
+            <button type="button" class="px-sm py-xs rounded-btn bg-primary text-on-primary font-label text-label-sm">All 6</button>
+            <button type="button" class="px-sm py-xs rounded-btn bg-surface text-muted border border-border font-label text-label-sm hover:bg-surface-inset">Out of Scope 3</button>
+            <button type="button" class="px-sm py-xs rounded-btn bg-surface text-muted border border-border font-label text-label-sm hover:bg-surface-inset">WhatsApp</button>
+            <button type="button" class="px-sm py-xs rounded-btn bg-surface text-muted border border-border font-label text-label-sm hover:bg-surface-inset">Gmail</button>
+            <button type="button" class="px-sm py-xs rounded-btn bg-surface text-muted border border-border font-label text-label-sm hover:bg-surface-inset">Slack</button>
+          </div>
+
+          <div class="divide-y divide-border flex-1 overflow-y-auto">
+            <!-- Selected Row -->
+            <div class="p-lg bg-surface-inset border-l-[3px] border-l-primary flex flex-col gap-xs cursor-pointer">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-title text-title-sm text-on-surface">Kestrel Labs</span>
+                <span class="font-mono text-mono-xs text-muted tabular-nums">09:41 AM</span>
+              </div>
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-body text-body-sm text-muted">Maya Chen</span>
+                <span class="inline-flex items-center px-sm py-0.5 rounded-full bg-surface text-muted border border-border font-label text-label-sm">Gmail</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface line-clamp-2">Also, could your team whip up an extra microsite landing page for our investor demo?</p>
+              <div class="pt-xs">
+                <span class="inline-flex items-center gap-xs px-sm py-0.5 rounded-full bg-bleeding-bg text-bleeding border border-bleeding-border font-mono text-mono-xs tabular-nums">OUT OF SCOPE · $2,400</span>
+              </div>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="p-lg hover:bg-surface-inset transition-colors flex flex-col gap-xs cursor-pointer">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-title text-title-sm text-on-surface">Brampton Home</span>
+                <span class="font-mono text-mono-xs text-muted tabular-nums">Yesterday</span>
+              </div>
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-body text-body-sm text-muted">Claire Vance</span>
+                <span class="inline-flex items-center px-sm py-0.5 rounded-full bg-surface text-muted border border-border font-label text-label-sm">WhatsApp</span>
+              </div>
+              <p class="font-body text-body-sm text-muted line-clamp-2">Can we get 4 extra UGC reel variants cut with the new holiday hooks by Thursday?</p>
+              <div class="pt-xs">
+                <span class="inline-flex items-center gap-xs px-sm py-0.5 rounded-full bg-bleeding-bg text-bleeding border border-bleeding-border font-mono text-mono-xs tabular-nums">OUT OF SCOPE · $1,600</span>
+              </div>
+            </div>
+
+            <!-- Row 3 -->
+            <div class="p-lg hover:bg-surface-inset transition-colors flex flex-col gap-xs cursor-pointer">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-title text-title-sm text-on-surface">Kestrel Labs</span>
+                <span class="font-mono text-mono-xs text-muted tabular-nums">Dec 26</span>
+              </div>
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-body text-body-sm text-muted">Devon Park</span>
+                <span class="inline-flex items-center px-sm py-0.5 rounded-full bg-surface text-muted border border-border font-label text-label-sm">Slack</span>
+              </div>
+              <p class="font-body text-body-sm text-muted line-clamp-2">Need custom HubSpot webhook integration for the investor waitlist form.</p>
+              <div class="pt-xs">
+                <span class="inline-flex items-center gap-xs px-sm py-0.5 rounded-full bg-bleeding-bg text-bleeding border border-bleeding-border font-mono text-mono-xs tabular-nums">OUT OF SCOPE · $2,400</span>
+              </div>
+            </div>
+
+            <!-- Row 4 -->
+            <div class="p-lg hover:bg-surface-inset transition-colors flex flex-col gap-xs cursor-pointer">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-title text-title-sm text-on-surface">Verve Health</span>
+                <span class="font-mono text-mono-xs text-muted tabular-nums">Dec 26</span>
+              </div>
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-body text-body-sm text-muted">Elena Rostova</span>
+                <span class="inline-flex items-center px-sm py-0.5 rounded-full bg-surface text-muted border border-border font-label text-label-sm">Gmail</span>
+              </div>
+              <p class="font-body text-body-sm text-muted line-clamp-2">Here is the round 2 feedback on the Webflow pricing page comparison table.</p>
+              <div class="pt-xs">
+                <span class="inline-flex items-center gap-xs px-sm py-0.5 rounded-full bg-healthy-bg text-healthy border border-healthy-border font-mono text-mono-xs">IN SCOPE</span>
+              </div>
+            </div>
+
+            <!-- Row 5 -->
+            <div class="p-lg hover:bg-surface-inset transition-colors flex flex-col gap-xs cursor-pointer">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-title text-title-sm text-on-surface">Brampton Home</span>
+                <span class="font-mono text-mono-xs text-muted tabular-nums">Dec 25</span>
+              </div>
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-body text-body-sm text-muted">Claire Vance</span>
+                <span class="inline-flex items-center px-sm py-0.5 rounded-full bg-surface text-muted border border-border font-label text-label-sm">Gmail</span>
+              </div>
+              <p class="font-body text-body-sm text-muted line-clamp-2">Still waiting on our legal team to sign off on the raw footage music license.</p>
+              <div class="pt-xs">
+                <span class="inline-flex items-center gap-xs px-sm py-0.5 rounded-full bg-watch-bg text-watch border border-watch-border font-mono text-mono-xs">CLIENT STALLED</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Center Pane: Conversation + Verbatim SOW Proof -->
+        <section aria-label="Conversation and SOW proof" class="bg-background flex flex-col justify-between p-xl gap-xl">
+          <div class="flex flex-col gap-xl">
+            <!-- Thread Header -->
+            <div class="bg-surface border border-border rounded p-lg flex flex-wrap items-center justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center gap-sm">
+                  <h2 class="font-headline text-headline-md text-on-surface">Kestrel Labs</h2>
+                  <span class="inline-flex items-center px-sm py-0.5 rounded-full bg-surface text-muted border border-border font-label text-label-sm">Gmail</span>
+                </div>
+                <p class="font-body text-body-sm text-muted">Maya Chen (VP Marketing, Kestrel Labs) · Re: Q1 Launch Assets</p>
+              </div>
+              <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-bleeding-bg text-bleeding border border-bleeding-border font-mono text-mono-sm tabular-nums">
+                <span class="w-1.5 h-1.5 rounded-full bg-bleeding"></span>
+                94% Scope Drift
+              </span>
+            </div>
+
+            <!-- Incoming Message Card -->
+            <article class="bg-surface border border-border rounded p-xl flex flex-col gap-lg">
+              <div class="flex items-center justify-between border-b border-border pb-md">
+                <span class="font-title text-title-sm text-on-surface">Maya Chen &lt;maya@kestrellabs.io&gt;</span>
+                <span class="font-mono text-mono-xs text-muted tabular-nums">Dec 28, 2026 · 09:41 AM</span>
+              </div>
+              <div class="flex flex-col gap-md font-body text-body-md text-on-surface leading-relaxed max-w-prose">
+                <p>Morning team — thanks for sending over the updated hero typography options. Those look clean and ready for internal review.</p>
+                <p class="bg-bleeding-bg border-l-[3px] border-l-bleeding px-md py-sm text-on-surface">
+                  Also, could your team whip up an extra microsite landing page for our investor demo next Tuesday?
+                </p>
+                <p>Let me know if you need the pitch deck slides to pull copy from.</p>
+              </div>
+            </article>
+
+            <!-- Pinned Matched SOW Clause Card -->
+            <article class="bg-surface-inset border border-border rounded p-xl flex flex-col gap-md">
+              <div class="flex flex-wrap items-center justify-between gap-md">
+                <div class="flex items-center gap-sm">
+                  <span class="material-symbols-outlined text-[18px] text-on-surface" aria-hidden="true">description</span>
+                  <span class="font-mono text-mono-sm text-on-surface">Kestrel_Launch_SOW_2026.pdf · Section 4.2 · Page 6</span>
+                </div>
+                <span class="inline-flex items-center px-md py-xs rounded-full bg-surface text-on-surface border border-border font-mono text-mono-sm tabular-nums">
+                  Est. 18.5 hrs × $130 = $2,400
+                </span>
+              </div>
+              <blockquote class="font-body text-body-md text-on-surface bg-surface border border-border rounded p-lg leading-relaxed">
+                “Launch scope includes 1 primary marketing page and 2 revision rounds. Additional pages or custom microsites require written approval at $130/hr or fixed change order.”
+              </blockquote>
+            </article>
+          </div>
+        </section>
+
+        <!-- Right Pane (360px): Draft Action Panel -->
+        <aside aria-label="Change order draft" class="bg-surface border-l border-border p-xl flex flex-col justify-between gap-xl">
+          <div class="flex flex-col gap-lg">
+            <div class="flex items-center justify-between border-b border-border pb-md">
+              <h2 class="font-title text-title-sm text-on-surface">Change-Order Draft · Draft-Only</h2>
+              <span class="w-2 h-2 rounded-full bg-healthy" title="Guardrail active"></span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-md">
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-muted">Quote Amount</span>
+                <input type="text" value="$2,400" class="w-full rounded-btn border border-border bg-background px-md py-sm font-mono text-mono-md text-on-surface tabular-nums focus:border-primary focus:ring-0">
+              </label>
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-muted">Estimated Hours</span>
+                <input type="text" value="18.5 hrs" class="w-full rounded-btn border border-border bg-background px-md py-sm font-mono text-mono-md text-on-surface tabular-nums focus:border-primary focus:ring-0">
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-muted">Client-Safe Reply Draft (Gmail)</span>
+              <textarea rows="10" class="w-full rounded-btn border border-border bg-background p-md font-body text-body-sm text-on-surface leading-relaxed focus:border-primary focus:ring-0">Hi Maya,
+
+Glad the hero typography options hit the mark.
+
+We&#39;d be happy to build the extra investor demo microsite landing page for Tuesday. Since our current launch agreement covers 1 primary marketing page (SOW §4.2), an additional microsite is scoped as a fixed $2,400 change order (18.5 hrs).
+
+Reply &#34;approved&#34; and we&#39;ll slot this into today&#39;s sprint immediately.
+
+Best,
+Northstar Creative</textarea>
+            </label>
+          </div>
+
+          <div class="flex flex-col gap-sm pt-md border-t border-border">
+            <button type="button" onclick="this.textContent=&#39;Quote Sent via Gmail&#39;; this.disabled=true;" class="w-full px-lg py-md rounded-btn bg-primary text-on-primary font-label text-label-md hover:opacity-90 transition-opacity">
+              Approve &amp; Send Quote
+            </button>
+            <button type="button" class="w-full px-lg py-sm rounded-btn bg-surface text-on-surface border border-border font-label text-label-md hover:bg-surface-inset transition-colors">
+              Absorb as Goodwill (Logs to Ledger)
+            </button>
+            <button type="button" class="w-full px-lg py-sm rounded-btn bg-transparent text-muted font-label text-label-md hover:text-on-surface hover:bg-surface-inset transition-colors">
+              Dismiss as In Scope
+            </button>
+          </div>
+        </aside>
+      </main>
+    </div>
+  </div>
+
+  <!-- Simulate Client Message Modal -->
+  <div id="simulate-modal" hidden class="fixed inset-0 z-50 bg-on-background/30 flex items-center justify-center p-xl">
+    <div class="bg-surface border border-border rounded w-full max-w-lg p-xl flex flex-col gap-lg">
+      <div class="flex items-center justify-between border-b border-border pb-md">
+        <h2 class="font-headline text-headline-md text-on-surface">Simulate Client Message</h2>
+        <button type="button" onclick="document.getElementById(&#39;simulate-modal&#39;).hidden = true;" aria-label="Close modal" class="w-8 h-8 rounded-btn border border-border flex items-center justify-center text-muted hover:text-on-surface hover:bg-surface-inset">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-md">
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-muted">Client</span>
+          <select class="rounded-btn border border-border bg-background px-md py-sm font-body text-body-md text-on-surface">
+            <option>Kestrel Labs (SOW_2026.pdf)</option>
+            <option>Brampton Home (Retainer_2026.pdf)</option>
+            <option>Meridian FinTech (Product_SOW.pdf)</option>
+          </select>
+        </label>
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-muted">Channel</span>
+          <div class="grid grid-cols-3 gap-xs bg-surface-inset p-xs rounded-btn border border-border">
+            <button type="button" class="py-xs rounded-sm bg-surface text-on-surface font-label text-label-sm border border-border">WhatsApp</button>
+            <button type="button" class="py-xs rounded-sm text-muted font-label text-label-sm">Gmail</button>
+            <button type="button" class="py-xs rounded-sm text-muted font-label text-label-sm">Slack</button>
+          </div>
+        </div>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-muted">Incoming Message</span>
+          <textarea rows="4" placeholder="Paste or type a client request to test against signed SOW clauses..." class="rounded-btn border border-border bg-background p-md font-body text-body-sm text-on-surface"></textarea>
+        </label>
+      </div>
+      <div class="flex items-center justify-end gap-sm pt-md border-t border-border">
+        <button type="button" onclick="document.getElementById(&#39;simulate-modal&#39;).hidden = true;" class="px-md py-sm rounded-btn border border-border font-label text-label-md text-muted hover:text-on-surface">Cancel</button>
+        <button type="button" onclick="document.getElementById(&#39;simulate-modal&#39;).hidden = true;" class="px-lg py-sm rounded-btn bg-primary text-on-primary font-label text-label-md hover:opacity-90">Analyze Against SOW</button>
+      </div>
+    </div>
+  </div>
+
+
+</body></html>

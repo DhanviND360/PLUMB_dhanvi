@@ -1,0 +1,6 @@
+{
+  "name": "Plumb",
+  "description": "Commercial and delivery operating system for creative agencies: scope-creep firewall, passive delivery audit, unit economics, margin-gated outbound, and mobile WhatsApp approvals.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

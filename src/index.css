@@ -1,0 +1,249 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors — Calm Daylight Canvas + Obsidian Anchor */
+  --color-background: #f5f5f7;
+  --color-on-background: #0a0a0b;
+  --color-surface: #ffffff;
+  --color-on-surface: #0a0a0b;
+  --color-surface-inset: #f2f2f5;
+  --color-on-surface-inset: #0a0a0b;
+  --color-primary: #0a0a0b;
+  --color-on-primary: #ffffff;
+  --color-muted: #52525b;
+  --color-border: rgba(0, 0, 0, 0.06);
+
+  --color-healthy: #15803d;
+  --color-healthy-bg: #f0fdf4;
+  --color-healthy-border: #bbf7d0;
+
+  --color-watch: #b45309;
+  --color-watch-bg: #fffbeb;
+  --color-watch-border: #fde68a;
+
+  --color-bleeding: #b91c1c;
+  --color-bleeding-bg: #fef2f2;
+  --color-bleeding-border: #fecaca;
+
+  --color-wa-canvas: #efeae2;
+
+  /* Fonts */
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-headline: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-title: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-label: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-btn: 9999px;
+  --radius-DEFAULT: 14px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+
+  /* Layout */
+  --spacing-sidebar: 240px;
+  --spacing-topbar: 56px;
+
+  /* Font Sizes */
+  --text-display-lg: 2.25rem;
+  --text-display-lg--line-height: 2.625rem;
+  --text-display-lg--letter-spacing: -0.02em;
+  --text-display-lg--font-weight: 600;
+
+  --text-display-lg-mobile: 1.75rem;
+  --text-display-lg-mobile--line-height: 2.125rem;
+  --text-display-lg-mobile--letter-spacing: -0.02em;
+  --text-display-lg-mobile--font-weight: 600;
+
+  --text-headline-lg: 1.25rem;
+  --text-headline-lg--line-height: 1.75rem;
+  --text-headline-lg--letter-spacing: -0.02em;
+  --text-headline-lg--font-weight: 600;
+
+  --text-headline-md: 1rem;
+  --text-headline-md--line-height: 1.5rem;
+  --text-headline-md--letter-spacing: -0.015em;
+  --text-headline-md--font-weight: 600;
+
+  --text-title-sm: 0.875rem;
+  --text-title-sm--line-height: 1.25rem;
+  --text-title-sm--letter-spacing: -0.01em;
+  --text-title-sm--font-weight: 600;
+
+  --text-body-md: 0.875rem;
+  --text-body-md--line-height: 1.25rem;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 0.8125rem;
+  --text-body-sm--line-height: 1.125rem;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-md: 0.75rem;
+  --text-label-md--line-height: 1rem;
+  --text-label-md--letter-spacing: 0.01em;
+  --text-label-md--font-weight: 500;
+
+  --text-label-sm: 0.75rem;
+  --text-label-sm--line-height: 0.875rem;
+  --text-label-sm--letter-spacing: 0.02em;
+  --text-label-sm--font-weight: 500;
+
+  --text-mono-lg: 1.5rem;
+  --text-mono-lg--line-height: 1.875rem;
+  --text-mono-lg--letter-spacing: -0.02em;
+  --text-mono-lg--font-weight: 600;
+
+  --text-mono-md: 0.875rem;
+  --text-mono-md--line-height: 1.25rem;
+  --text-mono-md--font-weight: 500;
+
+  --text-mono-sm: 0.75rem;
+  --text-mono-sm--line-height: 1rem;
+  --text-mono-sm--font-weight: 500;
+
+  --text-mono-xs: 0.75rem;
+  --text-mono-xs--line-height: 0.875rem;
+  --text-mono-xs--letter-spacing: 0.02em;
+  --text-mono-xs--font-weight: 500;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-background);
+    color: var(--color-on-background);
+    font-family: var(--font-body);
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid #111110;
+    outline-offset: 2px;
+  }
+}
+
+/* Custom hairline scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d6d6d0;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b8b8b0;
+}
+
+/* Keynote Landing Page Tokens (isolated from /demo workspace tokens) */
+:root {
+  --lp-bg-dark: #09090b;
+  --lp-surface-dark: #131316;
+  --lp-surface-dark-hover: #1a1a1f;
+  --lp-border-dark: rgba(255, 255, 255, 0.09);
+  --lp-ink-dark-primary: #f5f5f7;
+  --lp-ink-dark-secondary: #a1a1aa;
+  --lp-ink-dark-muted: #71717a;
+
+  --lp-bg-light: #f5f5f7;
+  --lp-surface-light: #ffffff;
+  --lp-surface-light-inset: #efeff2;
+  --lp-border-light: rgba(0, 0, 0, 0.07);
+  --lp-ink-light-primary: #0a0a0b;
+  --lp-ink-light-secondary: #52525b;
+  --lp-ink-light-muted: #71717a;
+
+  --lp-accent-dark: #22c55e;
+  --lp-accent-light: #15803d;
+  --lp-watch: #d97706;
+  --lp-bleeding: #dc2626;
+}
+
+.font-jakarta {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+}
+
+.lp-hero-h1 {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  font-size: clamp(3.1rem, 6.2vw, 5.5rem);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.lp-section-h2 {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  font-size: clamp(2.15rem, 4vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+}
+
+.lp-stat-num {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: clamp(2.1rem, 3.6vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.lp-stage-rim {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 32px 64px -24px rgba(0, 0, 0, 0.65);
+}
+
+.lp-settle {
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes lpFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lp-fade-in {
+  animation: lpFadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .lp-fade-in {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+

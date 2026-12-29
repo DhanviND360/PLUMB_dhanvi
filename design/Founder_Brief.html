@@ -1,0 +1,444 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Founder Brief — Plumb</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="89c10147ff95da7b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#FAFAF9',
+        'on-background': '#111110',
+        'surface': '#FFFFFF',
+        'on-surface': '#111110',
+        'surface-inset': '#F4F4F1',
+        'on-surface-inset': '#111110',
+        'primary': '#111110',
+        'on-primary': '#FFFFFF',
+        'muted': '#6B6B66',
+        'border': '#E5E5E0',
+        'healthy': '#15803D',
+        'healthy-bg': '#F0FDF4',
+        'healthy-border': '#BBF7D0',
+        'watch': '#B45309',
+        'watch-bg': '#FFFBEB',
+        'watch-border': '#FDE68A',
+        'bleeding': '#B91C1C',
+        'bleeding-bg': '#FEF2F2',
+        'bleeding-border': '#FECACA',
+        'wa-canvas': '#EFEAE2',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'btn': '6px',
+        'DEFAULT': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'sidebar': '240px',
+        'topbar': '56px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+        'mono-xs': ['12px', { lineHeight: '14px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex bg-background">
+    <!-- Left Fixed Sidebar (240px) -->
+    <aside class="w-sidebar shrink-0 bg-surface border-r border-border flex flex-col justify-between min-h-screen">
+      <div class="p-lg flex flex-col gap-xl">
+        <!-- Brand Wordmark -->
+        <a href="../founder-brief/FounderBrief.html" class="flex items-center gap-sm px-sm py-xs text-on-surface">
+          <svg width="18" height="20" viewBox="0 0 18 20" fill="none" aria-hidden="true">
+            <line x1="9" y1="1" x2="9" y2="12" stroke="#111110" stroke-width="1.75"></line>
+            <polygon points="9,19 5,12 13,12" fill="#111110"></polygon>
+          </svg>
+          <span class="font-headline text-headline-md text-on-surface tracking-tight" data-design-text-token="headline-md">Plumb</span>
+        </a>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Main navigation" class="flex flex-col gap-xs">
+          <a href="../founder-brief/FounderBrief.html" aria-current="page" class="flex items-center justify-between px-sm py-sm rounded-btn bg-surface-inset text-on-surface font-label text-label-md">
+            <span class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">article</span>
+              <span data-design-text-token="label-md">Founder Brief</span>
+            </span>
+          </a>
+          <a href="../scope-firewall/ScopeFirewall.html" class="flex items-center justify-between px-sm py-sm rounded-btn text-muted hover:text-on-surface hover:bg-surface-inset transition-colors duration-state-change font-label text-label-md">
+            <span class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield</span>
+              <span data-design-text-token="label-md">Scope Firewall</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[20px] px-xs py-0.5 rounded-full bg-bleeding-bg text-bleeding border border-bleeding-border font-mono text-mono-xs tabular-nums">
+              <span data-design-text-token="mono-xs">3</span>
+            </span>
+          </a>
+          <a href="../delivery-audit/DeliveryAudit.html" class="flex items-center justify-between px-sm py-sm rounded-btn text-muted hover:text-on-surface hover:bg-surface-inset transition-colors duration-state-change font-label text-label-md">
+            <span class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+              <span data-design-text-token="label-md">Delivery Audit</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[20px] px-xs py-0.5 rounded-full bg-watch-bg text-watch border border-watch-border font-mono text-mono-xs tabular-nums">
+              <span data-design-text-token="mono-xs">2</span>
+            </span>
+          </a>
+          <a href="../profit-guru/ProfitGuru.html" class="flex items-center justify-between px-sm py-sm rounded-btn text-muted hover:text-on-surface hover:bg-surface-inset transition-colors duration-state-change font-label text-label-md">
+            <span class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span>
+              <span data-design-text-token="label-md">Profit Guru</span>
+            </span>
+          </a>
+          <a href="../growth-gate/GrowthGate.html" class="flex items-center justify-between px-sm py-sm rounded-btn text-muted hover:text-on-surface hover:bg-surface-inset transition-colors duration-state-change font-label text-label-md">
+            <span class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">trending_up</span>
+              <span data-design-text-token="label-md">Growth Gate</span>
+            </span>
+          </a>
+          <a href="../client-dossier/ClientDossier.html" class="flex items-center justify-between px-sm py-sm rounded-btn text-muted hover:text-on-surface hover:bg-surface-inset transition-colors duration-state-change font-label text-label-md">
+            <span class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_shared</span>
+              <span data-design-text-token="label-md">Clients</span>
+            </span>
+          </a>
+          <a href="../overlay-rules/OverlayRules.html" class="flex items-center justify-between px-sm py-sm rounded-btn text-muted hover:text-on-surface hover:bg-surface-inset transition-colors duration-state-change font-label text-label-md">
+            <span class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+              <span data-design-text-token="label-md">Overlay &amp; Rules</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer: Workspace Card -->
+      <div class="p-lg border-t border-border flex flex-col gap-md">
+        <div class="bg-background border border-border rounded p-md flex flex-col gap-sm">
+          <div>
+            <p class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Northstar Creative</p>
+            <p class="font-mono text-mono-xs text-muted tabular-nums mt-0.5" data-design-text-token="mono-xs">9 people · Flat $299/mo</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-sm text-muted font-mono text-mono-xs">
+            <span class="inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-healthy"></span>WA</span>
+            <span class="inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-healthy"></span>Gmail</span>
+            <span class="inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-healthy"></span>Slack</span>
+            <span class="inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-healthy"></span>Figma</span>
+          </div>
+        </div>
+        <a href="../mobile-wa/MobileWAPreview.html" class="flex items-center justify-between px-sm py-xs text-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Mobile WA Preview</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col min-h-screen">
+      <!-- Top Bar (56px) -->
+      <header class="h-topbar bg-surface border-b border-border px-xl flex items-center justify-between shrink-0">
+        <div class="flex items-baseline gap-md">
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Founder Brief</h1>
+          <span class="font-body text-body-sm text-muted" data-design-text-token="body-sm">Morning commercial &amp; delivery summary</span>
+        </div>
+        <div class="flex items-center gap-md">
+          <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-healthy-bg text-healthy border border-healthy-border font-label text-label-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-healthy" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm">Draft-Only Guardrail ON</span>
+          </span>
+          <a href="../scope-firewall/ScopeFirewall.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-xs px-md py-sm rounded-btn bg-surface text-on-surface border border-border font-label text-label-md hover:bg-surface-inset transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px] text-muted" aria-hidden="true">add</span>
+            <span data-design-text-token="label-md">Simulate Message</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <main class="flex-1 p-xl flex flex-col gap-xl max-w-[1200px] w-full">
+        <!-- Profit Guru Morning Memo Card -->
+        <section class="bg-surface border border-border rounded overflow-hidden flex">
+          <div class="w-1 bg-primary shrink-0" aria-hidden="true"></div>
+          <div class="flex-1 p-xl flex flex-col gap-lg">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-xs text-muted tracking-wider uppercase" data-design-text-token="mono-xs">PROFIT GURU · DAILY BRIEF · DEC 28</span>
+              <button type="button" onclick="this.querySelector(&#39;span:last-child&#39;).textContent=&#39;Brief Refreshed&#39;" class="inline-flex items-center gap-xs px-sm py-xs rounded-btn bg-surface text-muted border border-border font-label text-label-sm hover:text-on-surface hover:bg-surface-inset transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">refresh</span>
+                <span data-design-text-token="label-sm">Regenerate</span>
+              </button>
+            </div>
+            <ul class="flex flex-col gap-md">
+              <li class="flex items-start gap-md text-body-md text-on-surface">
+                <span class="inline-flex items-center px-sm py-0.5 rounded-sm bg-bleeding-bg text-bleeding border border-bleeding-border font-mono text-mono-xs shrink-0 mt-0.5">[CRITICAL]</span>
+                <p class="font-body text-body-md text-on-surface leading-relaxed" data-design-text-token="body-md">
+                  Kestrel Labs effective rate dropped to <span class="font-mono text-mono-md tabular-nums font-medium">$53/hr</span> (<span class="font-mono text-mono-md tabular-nums text-bleeding">-$500</span> monthly margin) from 90 unbilled revision hrs. Approve <span class="font-mono text-mono-md tabular-nums font-medium">$4,800</span> in flagged change orders today.
+                </p>
+              </li>
+              <li class="flex items-start gap-md text-body-md text-on-surface">
+                <span class="inline-flex items-center px-sm py-0.5 rounded-sm bg-watch-bg text-watch border border-watch-border font-mono text-mono-xs shrink-0 mt-0.5">[WATCH]</span>
+                <p class="font-body text-body-md text-on-surface leading-relaxed" data-design-text-token="body-md">
+                  Meridian FinTech “Onboarding v3” says In Review, but Figma shows <span class="font-mono text-mono-md tabular-nums font-medium">0 edits in 72h</span>. Targeted check-in queued for Rohan.
+                </p>
+              </li>
+              <li class="flex items-start gap-md text-body-md text-on-surface">
+                <span class="inline-flex items-center px-sm py-0.5 rounded-sm bg-healthy-bg text-healthy border border-healthy-border font-mono text-mono-xs shrink-0 mt-0.5">[OPPORTUNITY]</span>
+                <p class="font-body text-body-md text-on-surface leading-relaxed" data-design-text-token="body-md">
+                  E-com CRO &amp; Email earns <span class="font-mono text-mono-md tabular-nums font-medium">$155/hr</span> and opens <span class="font-mono text-mono-md tabular-nums font-medium">42 hrs/wk</span> in 21 days. <span class="font-mono text-mono-md tabular-nums font-medium">4</span> signal-matched outreach drafts greenlit.
+                </p>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- KPI Strip (4 Equal Cards) -->
+        <section aria-label="Key metrics" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border rounded p-xl flex flex-col justify-between gap-sm h-full">
+            <h2 class="font-label text-label-md text-muted" data-design-text-token="label-md">Net Margin (Projected)</h2>
+            <div class="flex flex-col gap-xs">
+              <p class="font-mono text-mono-lg text-on-surface tabular-nums" data-design-text-token="mono-lg">11.4%</p>
+              <p class="font-body text-body-sm text-healthy flex items-center gap-xs" data-design-text-token="body-sm">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_upward</span>
+                <span>21.7% after pending approvals</span>
+              </p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border rounded p-xl flex flex-col justify-between gap-sm h-full">
+            <h2 class="font-label text-label-md text-muted" data-design-text-token="label-md">Blended Effective Rate</h2>
+            <div class="flex flex-col gap-xs">
+              <p class="font-mono text-mono-lg text-on-surface tabular-nums" data-design-text-token="mono-lg">$85/hr</p>
+              <p class="font-mono text-mono-sm text-muted tabular-nums" data-design-text-token="mono-sm">Target: $130/hr</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border rounded p-xl flex flex-col justify-between gap-sm h-full">
+            <h2 class="font-label text-label-md text-muted" data-design-text-token="label-md">Unbilled Creep Flagged</h2>
+            <div class="flex flex-col gap-xs">
+              <p class="font-mono text-mono-lg text-bleeding tabular-nums" data-design-text-token="mono-lg">$6,400</p>
+              <p class="font-mono text-mono-sm text-muted tabular-nums" data-design-text-token="mono-sm">$76,800/yr annualized leak</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border rounded p-xl flex flex-col justify-between gap-sm h-full">
+            <h2 class="font-label text-label-md text-muted" data-design-text-token="label-md">30-Day Open Capacity</h2>
+            <div class="flex flex-col gap-xs">
+              <p class="font-mono text-mono-lg text-on-surface tabular-nums" data-design-text-token="mono-lg">42 hrs/wk</p>
+              <p class="font-body text-body-sm text-muted" data-design-text-token="body-sm">E-com CRO pod · Launch pod 104%</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- Main 2-Column Split (60% / 40%) -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+          <!-- Left (60% -> 7 cols): Approval Queue -->
+          <div class="lg:col-span-7 bg-surface border border-border rounded overflow-hidden">
+            <header class="px-xl py-lg border-b border-border flex items-center justify-between">
+              <div>
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Approval Queue</h2>
+                <p class="font-body text-body-sm text-muted" data-design-text-token="body-sm">Human-in-the-loop commercial &amp; delivery actions</p>
+              </div>
+              <span class="font-mono text-mono-sm text-muted tabular-nums">4 pending</span>
+            </header>
+
+            <div class="divide-y divide-border">
+              <!-- Item 1 -->
+              <div class="p-xl flex flex-col sm:flex-row sm:items-center justify-between gap-md hover:bg-surface-inset transition-colors duration-state-change">
+                <div class="flex flex-col gap-xs">
+                  <div class="flex items-center gap-sm">
+                    <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Kestrel Labs · Change Order Draft</h3>
+                    <span class="inline-flex items-center px-sm py-0.5 rounded-full bg-surface text-muted border border-border font-label text-label-sm">Gmail</span>
+                  </div>
+                  <p class="font-mono text-mono-sm text-muted tabular-nums" data-design-text-token="mono-sm">+$2,400 · SOW §4.2 Extra Microsite Page</p>
+                </div>
+                <div class="flex items-center gap-sm shrink-0">
+                  <button type="button" onclick="this.textContent=&#39;Sent&#39;; this.disabled=true;" class="px-md py-sm rounded-btn bg-primary text-on-primary font-label text-label-md hover:opacity-90 transition-opacity">Approve &amp; Send</button>
+                  <a href="../scope-firewall/ScopeFirewall.html" class="px-md py-sm rounded-btn bg-surface text-on-surface border border-border font-label text-label-md hover:bg-surface-inset transition-colors">Review Clause</a>
+                </div>
+              </div>
+
+              <!-- Item 2 -->
+              <div class="p-xl flex flex-col sm:flex-row sm:items-center justify-between gap-md hover:bg-surface-inset transition-colors duration-state-change">
+                <div class="flex flex-col gap-xs">
+                  <div class="flex items-center gap-sm">
+                    <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Brampton Home · Change Order Draft</h3>
+                    <span class="inline-flex items-center px-sm py-0.5 rounded-full bg-surface text-muted border border-border font-label text-label-sm">WhatsApp</span>
+                  </div>
+                  <p class="font-mono text-mono-sm text-muted tabular-nums" data-design-text-token="mono-sm">+$1,600 · 4 extra UGC reel variants</p>
+                </div>
+                <div class="flex items-center gap-sm shrink-0">
+                  <button type="button" onclick="this.textContent=&#39;Sent&#39;; this.disabled=true;" class="px-md py-sm rounded-btn bg-primary text-on-primary font-label text-label-md hover:opacity-90 transition-opacity">Approve &amp; Send</button>
+                  <a href="../scope-firewall/ScopeFirewall.html" class="px-md py-sm rounded-btn bg-surface text-on-surface border border-border font-label text-label-md hover:bg-surface-inset transition-colors">Review Clause</a>
+                </div>
+              </div>
+
+              <!-- Item 3 -->
+              <div class="p-xl flex flex-col sm:flex-row sm:items-center justify-between gap-md hover:bg-surface-inset transition-colors duration-state-change">
+                <div class="flex flex-col gap-xs">
+                  <div class="flex items-center gap-sm">
+                    <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Meridian FinTech · Internal Check-in</h3>
+                    <span class="inline-flex items-center px-sm py-0.5 rounded-full bg-surface text-muted border border-border font-label text-label-sm">Slack</span>
+                  </div>
+                  <p class="font-mono text-mono-sm text-muted tabular-nums" data-design-text-token="mono-sm">Rohan Nair · Slack DM · 0 Figma edits / 72h</p>
+                </div>
+                <div class="flex items-center gap-sm shrink-0">
+                  <a href="../delivery-audit/DeliveryAudit.html" class="px-md py-sm rounded-btn bg-primary text-on-primary font-label text-label-md hover:opacity-90 transition-opacity">Send Check-in</a>
+                </div>
+              </div>
+
+              <!-- Item 4 -->
+              <div class="p-xl flex flex-col sm:flex-row sm:items-center justify-between gap-md hover:bg-surface-inset transition-colors duration-state-change">
+                <div class="flex flex-col gap-xs">
+                  <div class="flex items-center gap-sm">
+                    <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Solis-Tier CRO · 4 Outbound Drafts</h3>
+                    <span class="inline-flex items-center gap-xs px-sm py-0.5 rounded-full bg-healthy-bg text-healthy border border-healthy-border font-label text-label-sm">
+                      <span class="w-1.5 h-1.5 rounded-full bg-healthy"></span>
+                      <span>GREENLIT</span>
+                    </span>
+                  </div>
+                  <p class="font-mono text-mono-sm text-muted tabular-nums" data-design-text-token="mono-sm">$155/hr avg margin · 42 hrs/wk open</p>
+                </div>
+                <div class="flex items-center gap-sm shrink-0">
+                  <a href="../growth-gate/GrowthGate.html" class="px-md py-sm rounded-btn bg-surface text-on-surface border border-border font-label text-label-md hover:bg-surface-inset transition-colors">Inspect Batch</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right (40% -> 5 cols): Client Margin Snapshot Table -->
+          <div class="lg:col-span-5 bg-surface border border-border rounded overflow-hidden">
+            <header class="px-xl py-lg border-b border-border flex items-center justify-between">
+              <div>
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Client Margin Snapshot</h2>
+                <p class="font-body text-body-sm text-muted" data-design-text-token="body-sm">Current month passive reconstruction</p>
+              </div>
+              <a href="../profit-guru/ProfitGuru.html" class="font-label text-label-md text-muted hover:text-on-surface">All clients</a>
+            </header>
+
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-border bg-background">
+                  <th scope="col" class="px-lg py-md font-label text-label-sm text-muted">Client</th>
+                  <th scope="col" class="px-md py-md font-label text-label-sm text-muted text-right">Fee</th>
+                  <th scope="col" class="px-md py-md font-label text-label-sm text-muted text-right">Eff. Rate</th>
+                  <th scope="col" class="px-md py-md font-label text-label-sm text-muted text-right">Margin</th>
+                  <th scope="col" class="px-lg py-md font-label text-label-sm text-muted text-right">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                <tr class="hover:bg-surface-inset transition-colors duration-state-change">
+                  <td class="px-lg py-md font-title text-title-sm text-on-surface">
+                    <a href="../client-dossier/ClientDossier.html" class="hover:underline">Kestrel Labs</a>
+                  </td>
+                  <td class="px-md py-md font-mono text-mono-sm text-on-surface text-right tabular-nums">$10,500</td>
+                  <td class="px-md py-md font-mono text-mono-sm text-bleeding text-right tabular-nums">$53/hr</td>
+                  <td class="px-md py-md font-mono text-mono-sm text-bleeding text-right tabular-nums">-4.8%</td>
+                  <td class="px-lg py-md text-right">
+                    <span class="inline-flex items-center gap-xs px-sm py-0.5 rounded-full bg-bleeding-bg text-bleeding border border-bleeding-border font-label text-label-sm">
+                      <span class="w-1.5 h-1.5 rounded-full bg-bleeding"></span>Bleeding
+                    </span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-inset transition-colors duration-state-change">
+                  <td class="px-lg py-md font-title text-title-sm text-on-surface">Brampton Home</td>
+                  <td class="px-md py-md font-mono text-mono-sm text-on-surface text-right tabular-nums">$8,500</td>
+                  <td class="px-md py-md font-mono text-mono-sm text-watch text-right tabular-nums">$71/hr</td>
+                  <td class="px-md py-md font-mono text-mono-sm text-watch text-right tabular-nums">22.4%</td>
+                  <td class="px-lg py-md text-right">
+                    <span class="inline-flex items-center gap-xs px-sm py-0.5 rounded-full bg-watch-bg text-watch border border-watch-border font-label text-label-sm">
+                      <span class="w-1.5 h-1.5 rounded-full bg-watch"></span>At Risk
+                    </span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-inset transition-colors duration-state-change">
+                  <td class="px-lg py-md font-title text-title-sm text-on-surface">Meridian FinTech</td>
+                  <td class="px-md py-md font-mono text-mono-sm text-on-surface text-right tabular-nums">$11,500</td>
+                  <td class="px-md py-md font-mono text-mono-sm text-watch text-right tabular-nums">$92/hr</td>
+                  <td class="px-md py-md font-mono text-mono-sm text-watch text-right tabular-nums">40.2%</td>
+                  <td class="px-lg py-md text-right">
+                    <span class="inline-flex items-center gap-xs px-sm py-0.5 rounded-full bg-watch-bg text-watch border border-watch-border font-label text-label-sm">
+                      <span class="w-1.5 h-1.5 rounded-full bg-watch"></span>Watch
+                    </span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-inset transition-colors duration-state-change">
+                  <td class="px-lg py-md font-title text-title-sm text-on-surface">Verve Health</td>
+                  <td class="px-md py-md font-mono text-mono-sm text-on-surface text-right tabular-nums">$9,500</td>
+                  <td class="px-md py-md font-mono text-mono-sm text-healthy text-right tabular-nums">$127/hr</td>
+                  <td class="px-md py-md font-mono text-mono-sm text-healthy text-right tabular-nums">56.6%</td>
+                  <td class="px-lg py-md text-right">
+                    <span class="inline-flex items-center gap-xs px-sm py-0.5 rounded-full bg-healthy-bg text-healthy border border-healthy-border font-label text-label-sm">
+                      <span class="w-1.5 h-1.5 rounded-full bg-healthy"></span>Healthy
+                    </span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-inset transition-colors duration-state-change">
+                  <td class="px-lg py-md font-title text-title-sm text-on-surface">Solis Roasters</td>
+                  <td class="px-md py-md font-mono text-mono-sm text-on-surface text-right tabular-nums">$9,000</td>
+                  <td class="px-md py-md font-mono text-mono-sm text-healthy text-right tabular-nums">$155/hr</td>
+                  <td class="px-md py-md font-mono text-mono-sm text-healthy text-right tabular-nums">64.6%</td>
+                  <td class="px-lg py-md text-right">
+                    <span class="inline-flex items-center gap-xs px-sm py-0.5 rounded-full bg-healthy-bg text-healthy border border-healthy-border font-label text-label-sm">
+                      <span class="w-1.5 h-1.5 rounded-full bg-healthy"></span>Healthy
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>
